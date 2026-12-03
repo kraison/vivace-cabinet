@@ -121,7 +121,8 @@ NUL bytes: `grep -a`.
   records took megabytes).
 - **The data directory** defaults to `/var/tmp/vc-bench/`, made
   `chattr +C` on btrfs, so files are neither copied on write nor
-  compressed. robotron's `/var/tmp` is btrfs with zstd compression.
+  compressed. On `linux-laptop-1` (an x86-64 Linux laptop), `/var/tmp` is
+  btrfs with zstd compression.
 - **Seeds are fixed per repeat** (Kyoto's programs take them as
   `KCRNDSEED`). Each Lisp thread has its own generator, where Kyoto's
   threads share one.
@@ -135,7 +136,8 @@ NUL bytes: `grep -a`.
   ran Kyoto at about a million records a second, and vivace-cabinet's
   HashDB, B+ tree and skip list at about 50,000, 15,000 to 35,000, and
   10,000 to 20,000 on sets. Scaled up, the spec's full matrix (10
-  million records, 5 repeats) would take about 40 hours on robotron.
+  million records, 5 repeats) would take about 40 hours on
+  `linux-laptop-1`.
   3c's plan will propose the machine and the schedule.
 
 ---

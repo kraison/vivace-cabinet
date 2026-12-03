@@ -259,9 +259,10 @@ commit the code was copied from.
 ### Output
 
 Raw CSV under `bench/results/`, and a generated
-`docs/benchmarks/round-1.md`. `bench/run.sh` reproduces everything. robotron
-(2 cores, 4 threads) oversubscribes the 8-thread runs; the results name the
-machine that produced the published numbers.
+`docs/benchmarks/round-1.md`. `bench/run.sh` reproduces everything.
+`linux-laptop-1` (an x86-64 Linux laptop; 2 cores, 4 threads) oversubscribes
+the 8-thread runs; the results name the machine that produced the published
+numbers.
 
 ### Conformance check
 

@@ -29,7 +29,7 @@ kraison/kyoto-persistence#2; tracker kraison/vivace-cabinet#1.
 ## Global Constraints
 
 - SBCL only. Kyoto Cabinet 1.2.80 from Arch `extra` (already installed on
-  robotron, 2026-10-16).
+  `linux-laptop-1`, an x86-64 Linux laptop, 2026-10-16).
 - Lisp source: spaces only, never tabs; 80 columns maximum; terse comments
   that point at an issue rather than explain at length.
 - Run every test in a fresh `sbcl` process, never in a shared REPL image: a
