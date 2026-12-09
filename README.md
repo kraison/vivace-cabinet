@@ -251,7 +251,17 @@ tracing on.
   the device at `close-db` and `db-synchronize :hard t`; a crash
   mid-write can leave a structure inconsistent. A writer that exits
   without `close-db` leaves its records, and the next open counts them
-  again by walking the whole index.
+  again by walking the whole index. The next item is the exception.
+- **A kill during a split or a removal can lose older records.** A
+  HashDB's index is a linear hash. When an insert makes it split a
+  bucket, and when a record is removed, it empties a bucket in the
+  mapped file and writes the bucket's records back one at a time. A
+  writer killed in between can lose records stored long before, not
+  only the one it was writing. vivace-graph lost records this way in
+  the same code and fixed it in 5.2.1 with a journal
+  ([vivace-graph#543](https://github.com/kraison/vivace-graph/issues/543)).
+  This library has not taken that fix: crash recovery is the design's
+  unit 4. TreeDB has no linear hash.
 - **Address space.** Each mapped file reserves 8 times its size, at least
   1 GiB, of virtual address space: about 17 GiB per linear hash. A
   database's heap reserves `:heap-reservation` (64 GiB by default), so
