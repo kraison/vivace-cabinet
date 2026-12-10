@@ -3,7 +3,8 @@
 A Kyoto Cabinet-style key-value store in Common Lisp, built from
 [vivace-graph](https://github.com/kraison/vivace-graph)'s on-disk
 structures: a memory-mapped heap, a linear hash, a skip list and a B+ tree.
-The design is in `docs/superpowers/specs/2026-10-16-vivace-cabinet-design.md`.
+The design is in `docs/superpowers/specs/2026-10-16-vivace-cabinet-design.md`;
+the architecture, in two figures, is in `docs/architecture.md`.
 
 **Status:** HashDB and TreeDB (unit 2) have Kyoto Cabinet's database
 API except transactions: records, cursors, visitors, compare-and-swap
