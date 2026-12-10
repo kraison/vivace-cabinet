@@ -127,8 +127,9 @@ one file per database; the README states the difference.
 equality by `uuid-array-equal`. It becomes an index from key digests to
 records:
 
-- A record is `[next u64][key-len u32][value-len u32][key][value]`, allocated
-  from the heap and reclaimed through the allocator's free list.
+- A record is `[next u64][key-len u64][value-len u64][key][value]`, a
+  24-byte header (`records.lisp`; corrected from u32 lengths, #12),
+  allocated from the heap and reclaimed through the allocator's free list.
 - The linear hash maps a 128-bit MurmurHash3 (x64) digest of the key,
   implemented in Lisp, to the record's address.
 - Lookups compare the full key. Records whose keys share a digest chain
@@ -136,8 +137,12 @@ records:
 - A digest equal to the linear hash's reserved null key is remapped by
   flipping its last bit, applied the same way on every lookup.
 - Read-modify-write operations (`db-add`, `db-cas`, `db-increment`,
-  `db-append`, `db-accept`) run under the linear hash's per-bucket locks, so
-  each is atomic for its key.
+  `db-append`, `db-accept`) hold the database lock shared and, exclusive,
+  the key's stripe: one of 1024 locks chosen by its digest
+  (`database.lisp`: `with-key-locked`, `%call-with-stripes`). So each is
+  atomic for its key.
+  TreeDB takes the same stripe. (Corrected from the linear hash's
+  per-bucket locks, #12.)
 - Iteration order is unspecified, as in Kyoto's HashDB.
 
 **TreeDB.** `:engine :bplus-tree` (default) or `:skip-list`.
